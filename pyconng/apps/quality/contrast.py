@@ -60,6 +60,18 @@ CHECKED_PAIRS = (
     Pair(".btn-outline label", "--theme-primary-light", "--theme-dark"),
     Pair(".dark-section body text", "--theme-text-light", "--theme-dark"),
     Pair("page body text", "--theme-text", "--theme-bg-light"),
+    # Hover states on the dark footer. Added because the accent moving from
+    # amber to ochre dropped both to 2.76:1 and nothing reported it: a pair
+    # that is not declared is a pair that is not checked, and a hover colour
+    # is exactly the sort of thing nobody screenshots.
+    Pair(
+        "footer link :hover", "--theme-secondary", "--theme-dark",
+        selector=".footer-2026",
+    ),
+    Pair(
+        "hero countdown figure", "--theme-secondary", "--theme-dark",
+        minimum=3.0, selector=".countdown-value",
+    ),
 )
 
 
