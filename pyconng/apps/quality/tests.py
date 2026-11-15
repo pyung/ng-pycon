@@ -12,7 +12,7 @@ the development URLs somebody pasted into the navigation menu, for instance --
 belong to `manage.py audit_frontend` against a real database, not to a test.
 """
 
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from wagtail.models import Page, Site
 
 from quality.audit import audit_html, collapse, errors, summarise
@@ -517,3 +517,81 @@ class RenderedPageAuditTests(TestCase):
         # the footer template used to resolve to nothing.
         self.assertIn("Stay tuned", html)
         self.assertIn("https://x.com/pyconng", html)
+
+
+class UtilityRebindTests(SimpleTestCase):
+    """
+    The 2026 theme rebinds Tailwind's colour utilities to its own tokens.
+
+    About 2,500 hard-coded utilities sit in the shared app templates -- the
+    ticket pages, the CFP, grants, visas, volunteers, the dashboard -- and they
+    bypass the theme tokens entirely. Rebinding them in CSS covers all of it
+    without touching 109 templates, but it only works while two things hold, and
+    neither is obvious from reading one rule: every override stays scoped to
+    `.theme-2026`, and the semantic families stay alone.
+    """
+
+    @staticmethod
+    def _source(theme):
+        from pathlib import Path
+
+        from django.conf import settings
+
+        path = (
+            Path(settings.BASE_DIR) / "pyconng" / "static" / "css" / "src"
+            / f"input_{theme}.css"
+        )
+        return path.read_text()
+
+    def test_every_rebind_is_scoped_to_the_theme(self):
+        """
+        An unscoped `.bg-teal-600 {}` would repaint 2024 and 2025 as well, and
+        the only symptom would be somebody noticing months later that an
+        archived edition had changed colour.
+        """
+        import re
+
+        source = self._source("2026")
+        offenders = [
+            line.strip()
+            for line in source.splitlines()
+            if re.match(r"^\.(bg|text|border|ring|hover|focus)\\?[:\w-]*(teal|gray|amber)-\d", line.strip())
+        ]
+        self.assertEqual(offenders, [], "unscoped utility override")
+
+    def test_the_other_themes_carry_no_rebinds(self):
+        for theme in ("2024", "2025"):
+            with self.subTest(theme=theme):
+                self.assertNotIn(".theme-2026 .bg-teal-", self._source(theme))
+
+    def test_red_green_and_blue_are_left_alone(self):
+        """
+        They mean error, success and information. A brand palette has no
+        business redefining those, and a green "success" that matches the brand
+        green stops reading as success at all.
+        """
+        source = self._source("2026")
+        for family in ("red", "blue"):
+            with self.subTest(family=family):
+                self.assertNotIn(f".theme-2026 .bg-{family}-", source)
+                self.assertNotIn(f".theme-2026 .text-{family}-", source)
+
+    def test_the_rebinds_reach_the_built_stylesheet(self):
+        """
+        The source is not what ships. PythonAnywhere serves the compiled file,
+        so a rebind that never reaches it is a rebind that does not exist.
+        """
+        from pathlib import Path
+
+        from django.conf import settings
+
+        built = (
+            Path(settings.BASE_DIR) / "pyconng" / "static" / "css" / "2026.css"
+        ).read_text()
+        for selector in (
+            ".theme-2026 .bg-teal-600",
+            ".theme-2026 .text-gray-500",
+            ".theme-2026 .bg-amber-50",
+        ):
+            with self.subTest(selector=selector):
+                self.assertIn(selector, built)
