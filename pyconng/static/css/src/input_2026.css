@@ -474,41 +474,91 @@ body.theme-2026 {
   background-color: #FFFFFF;
   color: var(--theme-text);
 }
+/* ---------- hero ----------
+   The depth used to come from four stacked gradients: three tinted radial
+   washes, a dot tile and a darkening overlay on top. It read as a filter rather
+   than a design, and it is the single clearest tell of a generated page.
+
+   It comes from a drawing now -- the Lagos lagoon, the city the conference is
+   in: skyline, the bridge, water. Line work rather than photography, so it is
+   legible at any width, costs no image request, and carries no licence. */
 .theme-2026 .hero-2026 {
-  --hero-dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' viewBox='0 0 6 6'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%2314b8a6' fill-opacity='0.12'/%3E%3C/svg%3E");
   background-color: var(--theme-dark);
-  min-height: min(100vh, 56rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
   position: relative;
   overflow: hidden;
-  padding-top: 6rem;
-  padding-bottom: 10rem;
+  padding-top: 5.5rem;
+  padding-bottom: 15rem;
   isolation: isolate;
 }
-/* Layered depth: mesh glow + soft grid (distinct from page body) */
-.theme-2026 .hero-2026::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 90% 70% at 15% 20%, rgba(20, 184, 166, 0.35) 0%, transparent 50%),
-    radial-gradient(ellipse 70% 50% at 85% 75%, rgba(59, 130, 246, 0.12) 0%, transparent 45%),
-    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(245, 158, 11, 0.08) 0%, transparent 50%),
-    var(--hero-dot);
-  pointer-events: none;
-}
-.theme-2026 .hero-2026::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(11, 31, 36, 0.55) 55%, rgba(11, 31, 36, 0.85) 100%);
-  pointer-events: none;
-}
 .theme-2026 .hero-2026 > .max-w-7xl { position: relative; z-index: 1; }
+
+.theme-2026 .hero-scene {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 27rem;
+  z-index: 0;
+  pointer-events: none;
+}
+.theme-2026 .hero-scene svg { display: block; width: 100%; height: 100%; }
+/* Four things move, all slowly and none of them load-bearing. The skyline and
+   bridge drift against each other for parallax; lights and water are offset so
+   nothing pulses in unison. */
+.theme-2026 .hero-scene .twk { animation: twinkle2026 5.5s ease-in-out infinite; }
+.theme-2026 .hero-scene .twk:nth-of-type(2n) { animation-duration: 7s; animation-delay: 1.4s; }
+.theme-2026 .hero-scene .twk:nth-of-type(3n) { animation-duration: 9s; animation-delay: 2.9s; }
+.theme-2026 .hero-scene .drift-a { animation: drift2026 46s ease-in-out infinite; }
+.theme-2026 .hero-scene .drift-b { animation: drift2026 62s ease-in-out infinite reverse; }
+.theme-2026 .hero-scene .water line { animation: shimmer2026 11s linear infinite; }
+.theme-2026 .hero-scene .water line:nth-of-type(2n) { animation-duration: 15s; animation-direction: reverse; }
+.theme-2026 .hero-scene .water line:nth-of-type(3n) { animation-duration: 19s; }
+@keyframes twinkle2026 { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.95; } }
+@keyframes drift2026 { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-16px); } }
+@keyframes shimmer2026 { 0% { transform: translateX(0); } 100% { transform: translateX(28px); } }
+@keyframes marquee2026 { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* ---------- ticker ----------
+   Carries the edition's own facts rather than decoration, so it earns the
+   movement. */
+.theme-2026 .ticker-2026 {
+  background: var(--theme-dark-2);
+  border-block: 1px solid var(--theme-hairline);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.theme-2026 .ticker-2026__track {
+  display: flex;
+  width: max-content;
+  animation: marquee2026 38s linear infinite;
+}
+.theme-2026 .ticker-2026__track > span {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  padding: 0.9375rem 1.125rem 0.9375rem 0;
+  white-space: nowrap;
+  font-family: var(--theme-font-heading);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.03em;
+  color: var(--theme-text-light);
+}
+.theme-2026 .ticker-2026__track i { color: var(--theme-secondary); font-style: normal; }
+
+/* Movement is never the only way anything is conveyed here, so turning it down
+   costs nothing: the drawing stays, the ticker simply stops. */
+@media (prefers-reduced-motion: reduce) {
+  .theme-2026 .hero-scene .twk,
+  .theme-2026 .hero-scene .drift-a,
+  .theme-2026 .hero-scene .drift-b,
+  .theme-2026 .hero-scene .water line,
+  .theme-2026 .ticker-2026__track { animation: none; }
+}
 .theme-2026 .hero-2026__kicker {
   font-family: var(--theme-font-heading);
   font-size: 0.7rem;
@@ -630,13 +680,41 @@ body.theme-2026 {
 }
 .theme-2026 .section-2026--highlights { border-top: 1px solid rgba(15, 118, 110, 0.06); }
 .theme-2026 .section-2026--sponsors { border-top: 1px solid rgba(15, 118, 110, 0.05); }
+/* Headings sit left with the content they introduce. Centred titles over
+   left-aligned bodies gave every section two competing axes. */
 .theme-2026 .section-title-2026 {
   font-family: var(--theme-font-heading);
-  font-size: 2.75rem;
-  font-weight: 800;
-  text-align: center;
-  margin-bottom: 1rem;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.875rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  text-align: left;
+  margin-bottom: 0.625rem;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+.theme-2026 .section-eyebrow-2026 {
+  font-family: var(--theme-font-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--theme-primary);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+.theme-2026 .section-head-2026 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+.theme-2026 .section-head-2026 .section-subtitle,
+.theme-2026 .section-head-2026 .section-lead-2026 {
+  text-align: left;
+  margin: 0.625rem 0 0;
+  max-width: 52ch;
+  color: var(--theme-muted);
 }
 .theme-2026 .section-title-2026--ruled {
   position: relative;
@@ -705,36 +783,46 @@ body.theme-2026 {
 @media (prefers-reduced-motion: reduce) {
   .theme-2026 .js-reveal-2026 { opacity: 1; transform: none; transition: none; }
 }
+/* Cards share hairlines on a grid, so a row reads as one object rather than as
+   detached tiles floating on grey. The old treatment stacked three effects to
+   do one job -- a 6px lift, a growing gradient underline and a tinted border --
+   and the grid wrapper below supplies the rules, so the card itself has none. */
+.theme-2026 .card-grid-2026 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: 1px;
+  background: var(--theme-line);
+  border: 1px solid var(--theme-line);
+}
 .theme-2026 .feature-card {
-  background: white;
-  padding: 2rem;
-  border-radius: var(--theme-radius-md);
-  box-shadow: var(--theme-shadow-sm);
-  transition: box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease, transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #fff;
+  padding: 2.125rem 2rem 2.25rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   position: relative;
-  overflow: hidden;
-  border: 1px solid #e5e7eb;
-  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: background-color 0.15s ease;
 }
-@media (prefers-reduced-motion: reduce) {
-  .theme-2026 .feature-card { transition: box-shadow 0.2s ease, border-color 0.2s ease; }
+.theme-2026 .feature-card:hover { background: var(--theme-bg-light); }
+.theme-2026 .feature-card h3 {
+  font-family: var(--theme-font-heading);
+  color: var(--theme-text);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  margin: 0;
 }
-.theme-2026 .feature-card::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--theme-primary), var(--theme-primary-light));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s ease;
+.theme-2026 .feature-card p { color: var(--theme-muted); line-height: 1.6; font-size: 1rem; margin: 0; flex: 1; }
+.theme-2026 .feature-card .feature-index {
+  font-family: var(--theme-font-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--theme-primary);
 }
-.theme-2026 .feature-card:hover::after { transform: scaleX(1); }
-.theme-2026 .feature-card:hover { transform: translateY(-6px); box-shadow: var(--theme-shadow-lg); border-color: rgba(20, 184, 166, 0.25); }
-.theme-2026 .feature-card h3 { color: var(--theme-text); font-weight: 700; font-size: 1.25rem; margin-bottom: 0.75rem; }
-.theme-2026 .feature-card p { color: #6b7280; line-height: 1.7; font-size: 0.95rem; }
 .theme-2026 .feature-card .feature-link {
   color: var(--theme-primary);
   font-weight: 600;
@@ -746,14 +834,58 @@ body.theme-2026 {
   transition: color 0.2s;
 }
 .theme-2026 .feature-card .feature-link:hover { color: var(--theme-accent); }
+/* ---------- getting here ----------
+   Columns rather than cards: these are three routes, not three products, and
+   boxing them would put them in competition with the ticket tiers above. */
+.theme-2026 .support-2026 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: 2.25rem;
+}
+.theme-2026 .support-2026__item h3 {
+  font-family: var(--theme-font-heading);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.5rem;
+  color: var(--theme-text);
+}
+.theme-2026 .support-2026__item p { margin: 0; color: var(--theme-muted); font-size: 1rem; line-height: 1.6; }
+/* The one place ochre appears on the homepage, and it always has a date next
+   to it. 5.97:1 on its own tint. */
+.theme-2026 .support-2026__deadline {
+  margin-top: 0.875rem !important;
+  padding: 0.5rem 0.75rem;
+  background: var(--theme-accent-bg);
+  border-left: 3px solid var(--theme-accent);
+  font-size: 0.9375rem;
+}
+.theme-2026 .support-2026__deadline strong { color: var(--theme-accent); }
+.theme-2026 .support-2026__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--theme-primary);
+  text-decoration: none;
+  min-height: 44px;
+}
+.theme-2026 .support-2026__cta:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Tickets: same shared-hairline grid, left-aligned. Prices are read down a
+   column and compared, which centring makes harder. */
 .theme-2026 .ticket-card {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: var(--theme-radius-lg);
-  padding: 2.5rem 2rem;
-  text-align: center;
-  transition: box-shadow 0.35s ease, transform 0.35s ease, border-color 0.25s ease;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+  padding: 2.125rem 1.875rem 2rem;
+  text-align: left;
+  transition: background-color 0.15s ease;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
 }
 .theme-2026 .ticket-card:hover { box-shadow: var(--theme-shadow-lg); transform: translateY(-4px); }
 .theme-2026 .ticket-card.ticket-featured {
@@ -1155,9 +1287,13 @@ body.theme-2026 {
 [data-theme="2026"] .auth-form-button { background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary)); transition: all 0.3s ease; }
 [data-theme="2026"] .auth-form-button:hover { transform: translateY(-1px); box-shadow: var(--theme-shadow-lg); }
 @media (max-width: 768px) {
-  .theme-2026 .hero-2026 { min-height: auto; padding-top: 5rem; padding-bottom: 8rem; }
+  /* The scene shrinks with the padding that clears it, or the skyline would be
+     cropped to a band of windows. */
+  .theme-2026 .hero-2026 { min-height: auto; padding-top: 4.5rem; padding-bottom: 9.5rem; }
+  .theme-2026 .hero-scene { height: 17rem; }
   .theme-2026 .section-2026 { padding: 3.5rem 0; }
-  .theme-2026 .section-title-2026 { font-size: 2rem; }
+  .theme-2026 .section-head-2026 { margin-bottom: 1.75rem; }
+  .theme-2026 .support-2026 { gap: 1.75rem; }
   .theme-2026 .info-layout { grid-template-columns: 1fr; gap: 2rem; }
   .theme-2026 .info-layout .info-illustration { max-width: 280px; margin: 0 auto; }
   .theme-2026 .countdown-value { font-size: 2rem; }

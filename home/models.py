@@ -635,7 +635,85 @@ class HomePage(Page):
         context['countdown_days'] = self.countdown_days
         context['conference_phase'] = self.conference_phase
         context['primary_cta'] = self.get_primary_cta()
+        context['travel_support'] = self.get_travel_support()
         return context
+
+    def get_travel_support(self):
+        """
+        Which of the three ways in we can currently offer, and by when.
+
+        Read from the settings rather than written into the template, so the
+        section describes what is actually open: a homepage promising travel
+        grants to people who cannot apply for them is worse than one that says
+        nothing. Returns an empty list when none of them is open, and the
+        section does not render at all.
+
+        Fails soft. This is the page everybody lands on, and it must not break
+        because a settings table is mid-migration.
+        """
+        from editions.current import current_year
+
+        year = self.conference_year or current_year()
+        routes = []
+        try:
+            from grants.models import GrantSettings
+
+            grants = GrantSettings.objects.filter(conference_year=year).first()
+            if grants and grants.is_open:
+                routes.append({
+                    "title": "Travel grants",
+                    "body": (
+                        "If the flight is what stands between you and the "
+                        "conference, apply. Grants cover travel, accommodation "
+                        "or both, and your ticket is waived."
+                    ),
+                    "url": "/grants/",
+                    "cta": "Apply for a grant",
+                    "deadline": grants.application_deadline,
+                })
+        except Exception:  # noqa: BLE001
+            logger.debug("Travel grant settings unavailable for the homepage", exc_info=True)
+
+        try:
+            from visas.models import VisaSettings
+
+            visas = VisaSettings.objects.filter(conference_year=year).first()
+            if visas and visas.is_open:
+                routes.append({
+                    "title": "Visa invitation letters",
+                    "body": (
+                        "Coming from outside Nigeria? We issue a letter "
+                        "confirming you are expected, with a reference your "
+                        "embassy can verify. Start early \u2014 appointments "
+                        "commonly take four to eight weeks."
+                    ),
+                    "url": "/visa/",
+                    "cta": "Request a letter",
+                    "deadline": visas.request_deadline,
+                })
+        except Exception:  # noqa: BLE001
+            logger.debug("Visa settings unavailable for the homepage", exc_info=True)
+
+        try:
+            from volunteers.models import VolunteerSettings
+
+            volunteers = VolunteerSettings.objects.filter(conference_year=year).first()
+            if volunteers and volunteers.is_open:
+                routes.append({
+                    "title": "Volunteer with us",
+                    "body": (
+                        "The conference is run by people who are not paid for "
+                        "it. Join a team, work a shift or two, and get a free "
+                        "ticket and a certificate."
+                    ),
+                    "url": "/volunteers/",
+                    "cta": "Join a team",
+                    "deadline": volunteers.application_deadline,
+                })
+        except Exception:  # noqa: BLE001
+            logger.debug("Volunteer settings unavailable for the homepage", exc_info=True)
+
+        return routes
 
     content_panels = Page.content_panels + [
         MultiFieldPanel([
