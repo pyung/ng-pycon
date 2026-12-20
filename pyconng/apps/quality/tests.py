@@ -385,6 +385,60 @@ class ContrastTests(TestCase):
             with self.subTest(theme=theme):
                 self.assertTrue(audit_palette(css, theme))
 
+    def test_declared_colour_ignores_the_other_colour_properties(self):
+        """background-color is not the text colour, and neither is border-color."""
+        from quality.contrast import declared_colour
+
+        css = """
+        .x { background-color: #17245A; border-color: #D4A040; }
+        .x { color: #EFE9DA !important; }
+        """
+        self.assertEqual(declared_colour(css, ".x"), "#EFE9DA")
+        self.assertIsNone(declared_colour(css, ".y"))
+
+    def test_text_on_a_dark_ground_without_its_own_colour_fails(self):
+        """
+        The check that matters, on a stylesheet written to fail it.
+
+        A heading inside a dark section inherits nothing useful: the theme's
+        generic heading rule still matches it and sets a colour meant for the
+        light page body. So "declares no colour" has to report as a failure. It
+        is asserted here on synthetic CSS because the real stylesheets pass, and
+        a check nothing exercises is a check nobody can trust.
+        """
+        from quality.contrast import audit_dark_ground_text
+
+        silent = """
+        .theme-2026 { --theme-dark: #17245A; --theme-bg-light: #EFE9DA; }
+        .theme-2026 .hero-2026__title { font-weight: 700; }
+        """
+        selector, colour, ratio, passes = audit_dark_ground_text(silent, "2026")[0]
+        self.assertEqual(selector, ".hero-2026__title")
+        self.assertIsNone(colour)
+        self.assertIsNone(ratio)
+        self.assertFalse(passes)
+
+        speaks = silent.replace(
+            "font-weight: 700;", "color: var(--theme-bg-light); font-weight: 700;"
+        )
+        _, colour, ratio, passes = audit_dark_ground_text(speaks, "2026")[0]
+        self.assertEqual(colour, "#EFE9DA")
+        self.assertTrue(passes)
+        self.assertGreater(ratio, 12)
+
+    def test_every_dark_ground_rule_carries_a_readable_colour(self):
+        from quality.contrast import audit_dark_ground_text
+
+        failures = []
+        for theme, css in self._themes():
+            for selector, colour, ratio, passes in audit_dark_ground_text(css, theme):
+                if not passes:
+                    failures.append(
+                        f"{theme}: {selector} is {colour or 'undeclared'}"
+                        f"{f', {ratio}:1' if ratio else ''}"
+                    )
+        self.assertEqual(failures, [], "\n".join(failures))
+
 
 class RenderedPageAuditTests(TestCase):
     """The audit over real rendered pages, on fixture content."""

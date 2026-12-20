@@ -22,6 +22,20 @@ from dataclasses import dataclass
 _BLOCK = re.compile(r"([^{}]+)\{([^{}]*)\}", re.MULTILINE)
 _CUSTOM_PROPERTY = re.compile(r"(--[a-z0-9-]+)\s*:\s*([^;]+)", re.IGNORECASE)
 _HEX = re.compile(r"^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$", re.IGNORECASE)
+_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+
+
+def _decomment(css_text):
+    """
+    ``css_text`` with its comments removed.
+
+    Necessary rather than tidy. The stylesheets explain themselves, and an
+    explanation of a colour says things like "1.15:1" and "--theme-accent-bg" --
+    which, read as CSS, are a declaration with a colon in it and a custom
+    property. Parsing the prose alongside the rules finds properties nobody
+    declared and loses declarations that follow a comment on the same statement.
+    """
+    return _COMMENT.sub(" ", css_text)
 
 
 @dataclass(frozen=True)
@@ -78,6 +92,26 @@ CHECKED_PAIRS = (
 )
 
 
+#: Text on a dark ground, with the rule that has to carry its colour and the
+#: token behind it. ``(selector, background, minimum)``.
+#:
+#: CHECKED_PAIRS asks whether a chosen combination is readable. This asks the
+#: question before that one: whether the rule chooses at all. Inheritance is no
+#: help on these -- a heading inside the hero is still matched by the theme's
+#: generic heading rule, which is written for the light page body and sets a
+#: near-black. So a rule here with no ``color`` of its own is a failure rather
+#: than a skip, which is the whole point: the 2026 hero title shipped at 1.15:1
+#: for exactly that reason, and nothing in the suite had an opinion about it.
+DARK_GROUND_TEXT = (
+    (".hero-2026__title", "--theme-dark", 3.0),
+    (".hero-2026__kicker", "--theme-dark", 4.5),
+    (".footer-2026__mark", "--theme-dark", 3.0),
+    (".footer-2026__heading", "--theme-dark", 4.5),
+    (".footer-2026__bottom", "--theme-dark", 4.5),
+    (".footer-2026__signup-title", "--theme-dark-2", 3.0),
+)
+
+
 def _scopes(css_text, theme):
     """
     Custom properties by scope: ``:root``, ``[data-theme]`` and ``.theme-<theme>``.
@@ -89,7 +123,7 @@ def _scopes(css_text, theme):
     contrast failure and reporting a mis-read one.
     """
     root, attribute, klass = {}, {}, {}
-    for selector, body in _BLOCK.findall(css_text):
+    for selector, body in _BLOCK.findall(_decomment(css_text)):
         selector = " ".join(selector.split())
         declarations = {
             name.lower(): value.strip()
@@ -104,6 +138,29 @@ def _scopes(css_text, theme):
         elif ":root" in selector:
             root.update(declarations)
     return root, attribute, klass
+
+
+def declared_colour(css_text, selector):
+    """
+    The ``color`` a stylesheet declares for ``selector``, or None if it declares
+    none.
+
+    Last declaration wins, which is the cascade's answer for rules of equal
+    specificity and the only one that can be given without a document to match
+    against. ``background-color`` and friends are not colour declarations for
+    this purpose, so the property name is compared whole rather than searched
+    for.
+    """
+    found = None
+    for selectors, body in _BLOCK.findall(_decomment(css_text)):
+        parts = [" ".join(p.split()) for p in selectors.split(",")]
+        if not any(selector in part for part in parts):
+            continue
+        for declaration in body.split(";"):
+            name, _, value = declaration.partition(":")
+            if name.strip().lower() == "color" and value.strip():
+                found = value.replace("!important", "").strip()
+    return found
 
 
 def parse_palette(css_text, theme):
@@ -195,9 +252,10 @@ def audit_palette(css_text, theme):
     for something nobody can see.
     """
     palette = parse_palette(css_text, theme)
+    rules = _decomment(css_text)
     results = []
     for pair in CHECKED_PAIRS:
-        if pair.selector and pair.selector not in css_text:
+        if pair.selector and pair.selector not in rules:
             continue
         foreground = resolve(pair.foreground, palette)
         background = resolve(pair.background, palette)
@@ -205,4 +263,31 @@ def audit_palette(css_text, theme):
             continue
         ratio = contrast_ratio(foreground, background)
         results.append((pair, round(ratio, 2), ratio >= pair.minimum))
+    return results
+
+
+def audit_dark_ground_text(css_text, theme):
+    """
+    ``[(selector, colour, ratio, passes)]`` for the dark-ground rules a theme has.
+
+    ``colour`` is None when the rule declares none; that reports as a failure
+    with no ratio, because an undeclared colour is whatever the generic heading
+    or body rule happens to say, and those are written for the light page.
+    """
+    palette = parse_palette(css_text, theme)
+    rules = _decomment(css_text)
+    results = []
+    for selector, background_token, minimum in DARK_GROUND_TEXT:
+        if selector not in rules:
+            continue
+        background = resolve(background_token, palette)
+        if not background:
+            continue
+        declared = declared_colour(css_text, selector)
+        foreground = resolve(declared, palette) if declared else None
+        if not foreground:
+            results.append((selector, declared, None, False))
+            continue
+        ratio = contrast_ratio(foreground, background)
+        results.append((selector, foreground, round(ratio, 2), ratio >= minimum))
     return results
