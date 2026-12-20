@@ -108,9 +108,12 @@
    every theme ships its own copy of these rules, so restyling here changes 2026
    alone and a bug fixed in the markup is still fixed once. */
 .theme-nav {
-  --nav-bg: var(--theme-dark, #0D1711);
+  --nav-bg: var(--theme-dark, #17245A);
   --nav-text: #ffffff;
-  --nav-text-rest: #C6D2CA;
+  /* A blue-grey, to sit on indigo. This was #C6D2CA -- a GREEN grey left from
+     the previous brand, which read as a slightly dirty tint over the new
+     ground and is the sort of thing that is only obvious side by side. */
+  --nav-text-rest: #A9B0CC;
   --nav-text-hover: #ffffff;
   background: var(--nav-bg);
   border-bottom: 1px solid var(--theme-hairline, #1E2B23);
@@ -141,6 +144,46 @@
 .theme-nav-link[aria-current="page"] {
   color: var(--nav-text);
   box-shadow: inset 0 -2px 0 var(--theme-secondary, #D4A040);
+}
+
+/* ---------- the 2026 header, as drawn ----------
+   The shared markup gives the wordmark Tailwind's text-2xl and the body font,
+   which is a default rather than a decision: it is the one piece of type on
+   every page of the site and it was not in the display face.
+
+   The focus ring was worse than plain. The markup asks for
+   focus:ring-[var(--theme-primary)], and the primary is an indigo meant for
+   light grounds -- 1.37:1 against the bar it sits on, so a keyboard user could
+   not see where they were. Gold is the counterpart on dark, at 6.2:1. */
+.theme-2026 .theme-nav { min-height: 72px; display: flex; align-items: center; }
+.theme-2026 .theme-nav > .theme-container { width: 100%; }
+.theme-2026 .theme-nav .text-theme-primary {
+  font-family: var(--theme-font-heading);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+/* An adire mark: resist rings, the motif the whole identity is built on, drawn
+   with borders rather than an image so it costs nothing and inherits colour. */
+.theme-2026 .theme-nav .text-theme-primary::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--theme-secondary, #D4A040);
+  box-shadow: inset 0 0 0 2px var(--nav-bg), inset 0 0 0 4px var(--theme-secondary, #D4A040);
+  flex: 0 0 auto;
+}
+.theme-2026 .theme-nav .theme-nav-link:focus-visible,
+.theme-2026 .theme-nav .nav-dropdown-trigger button:focus-visible,
+.theme-2026 .theme-nav .theme-button:focus-visible {
+  outline: 2px solid var(--theme-secondary, #D4A040);
+  outline-offset: 2px;
+  --tw-ring-color: transparent;
+  box-shadow: none;
 }
 .nav-dropdown-trigger { position: relative; }
 .nav-dropdown-active {
@@ -788,9 +831,9 @@ body.theme-2026 {
 .theme-2026 .dark-section {
   background-color: var(--theme-dark);
   color: var(--theme-text-light);
-  background-image:
-    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(20, 184, 166, 0.12) 0%, transparent 55%),
-    linear-gradient(165deg, #0B1F24 0%, #0d2830 50%, #0B1F24 100%);
+  /* Flat indigo. This carried a teal wash over the previous near-black, two
+     palettes ago, under a gradient nobody had looked at since. */
+  background-color: var(--theme-dark);
 }
 .theme-2026 .dark-section .section-title-2026 { color: #fff; }
 .theme-2026 .dark-section .section-subtitle { color: var(--theme-text-light); }
@@ -798,20 +841,20 @@ body.theme-2026 {
 .theme-2026 .light-section .section-title-2026 { color: var(--theme-text); }
 .theme-2026 .white-section { background-color: #fff; color: var(--theme-text); }
 .theme-2026 .white-section .section-title-2026 { color: var(--theme-text); }
+/* This was a two-column grid whose right half held a stock illustration -- an
+   unDraw lightbulb still drawn in the old teal, which read as a different site
+   beside the indigo. With the picture gone the section is a column of prose, so
+   it is set to a measure rather than stretched across the full width: a line of
+   body text past about 75 characters is harder to read, not more generous.
+
+   The old rules also carried a drop-shadow in rgba(15, 118, 110, …) -- the
+   previous primary -- which is the sort of thing that survives three redesigns
+   because nobody greps for a colour inside a filter. */
 .theme-2026 .info-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 3rem 4rem;
-  align-items: center;
+  display: block;
+  max-width: 68ch;
 }
-.theme-2026 .info-layout__text { padding-right: 0.5rem; }
-.theme-2026 .info-layout__visual { position: relative; }
-@media (min-width: 768px) {
-  .theme-2026 .info-layout__illustration {
-    transform: translate(4%, -2%) scale(1.04);
-    filter: drop-shadow(0 24px 48px rgba(15, 118, 110, 0.2));
-  }
-}
+.theme-2026 .info-layout__text { padding-right: 0; }
 .theme-2026 .prose-2026 a { color: var(--theme-primary-700); font-weight: 600; }
 .theme-2026 .prose-2026 a:hover { color: var(--theme-accent); }
 .theme-2026 .info-illustration { max-width: 100%; height: auto; }
@@ -1187,10 +1230,9 @@ body.theme-2026 {
 [data-theme="2026"] .theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--theme-spacing-xl); }
 [data-theme="2026"] .theme-section { padding: var(--theme-spacing-4xl) 0; }
 [data-theme="2026"] .theme-section:nth-child(even) {
-  background: linear-gradient(180deg, rgba(20, 184, 166, 0.02), rgba(59, 130, 246, 0.02));
 }
 [data-theme="2026"] .theme-hero {
-  background: linear-gradient(135deg, #0f766e 0%, #115e59 30%, #1e40af 70%, #1e3a8a 100%);
+  background: var(--theme-dark);
   position: relative;
   padding: var(--theme-spacing-4xl) 0;
   overflow: hidden;
@@ -1284,17 +1326,16 @@ body.theme-2026 {
 [data-theme="2026"] .theme-button:hover::before { left: 100%; }
 [data-theme="2026"] .theme-button:active { transform: translateY(0); }
 [data-theme="2026"] .theme-nav {
-  --nav-bg: #0B1F24;
+  --nav-bg: var(--theme-dark);
   --nav-text: #ffffff;
   padding: var(--theme-spacing-md) 0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 [data-theme="2026"] .theme-nav.scrolled { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); }
 [data-theme="2026"] .theme-nav-link { font-family: var(--theme-font-heading); padding: var(--theme-spacing-sm) var(--theme-spacing-md); border-radius: var(--theme-radius-md); }
-[data-theme="2026"] .nav-dropdown-active { border-color: #F59E0B !important; }
-[data-theme="2026"] .nav-dropdown-inner { background: #ffffff !important; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25); padding: 0.75rem 0; }
+[data-theme="2026"] .nav-dropdown-inner { background: #ffffff !important; box-shadow: var(--theme-shadow-lg); padding: 0.25rem 0; }
 [data-theme="2026"] .nav-dropdown-item { display: block !important; padding: 0.75rem 1.25rem; color: #1f2937 !important; }
-[data-theme="2026"] .nav-dropdown-item:hover { border-left-color: #F59E0B; text-decoration: underline; text-decoration-color: #F59E0B; }
+[data-theme="2026"] .nav-dropdown-item:hover { text-decoration: underline; text-decoration-color: var(--theme-primary); }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 [data-theme="2026"] .animate-fade-in { animation: fadeIn 0.6s ease-out; }
 @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
@@ -1326,6 +1367,11 @@ body.theme-2026 {
   background-clip: text;
 }
 [data-theme="2026"] .theme-text-accent { color: var(--theme-accent); font-weight: 600; }
+/* The archive's current-year marker sits on the dark band, where the accent is
+   a dark ochre and would vanish. Gold is the counterpart there. */
+.theme-2026 .dark-section .theme-text-accent,
+.theme-2026 .year-card .theme-text-accent { color: var(--theme-secondary); }
+.theme-2026 .theme-text-accent { color: var(--theme-secondary); }
 [data-theme="2026"] .auth-form-field { border-color: rgba(20, 184, 166, 0.2); transition: all 0.2s ease; }
 [data-theme="2026"] .auth-form-field:focus { border-color: var(--theme-primary); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1); }
 [data-theme="2026"] .auth-form-button { background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary)); transition: all 0.3s ease; }
@@ -1335,8 +1381,6 @@ body.theme-2026 {
   .theme-2026 .section-2026 { padding: 3.5rem 0; }
   .theme-2026 .section-head-2026 { margin-bottom: 1.75rem; }
   .theme-2026 .support-2026 { gap: 1.75rem; }
-  .theme-2026 .info-layout { grid-template-columns: 1fr; gap: 2rem; }
-  .theme-2026 .info-layout .info-illustration { max-width: 280px; margin: 0 auto; }
   .theme-2026 .countdown-value { font-size: 2rem; }
   .theme-2026 .countdown-box { padding: 1rem; min-width: 64px; }
   [data-theme="2026"] .theme-hero { min-height: 500px; padding: var(--theme-spacing-3xl) 0; }
@@ -1371,7 +1415,7 @@ body.theme-2026 {
   z-index: 1000;
   padding: 0.6rem 1rem;
   border-radius: 0 0 0.5rem 0.5rem;
-  background: var(--theme-primary, #0f766e);
+  background: var(--theme-primary, #26397F);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
@@ -1392,7 +1436,7 @@ button:focus-visible,
 summary:focus-visible,
 [role="button"]:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid var(--theme-accent, var(--theme-primary, #0f766e));
+  outline: 3px solid var(--theme-accent, var(--theme-primary, #26397F));
   outline-offset: 2px;
 }
 
@@ -1443,7 +1487,7 @@ summary:focus-visible,
 .pycon-form input:focus-visible,
 .pycon-form select:focus-visible,
 .pycon-form textarea:focus-visible {
-  outline: 3px solid var(--theme-primary, #0f766e);
+  outline: 3px solid var(--theme-primary, #26397F);
   outline-offset: 1px;
   border-color: transparent;
 }

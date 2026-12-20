@@ -2141,10 +2141,6 @@ select {
   border-width: 0;
 }
 
-.pointer-events-none {
-  pointer-events: none;
-}
-
 .visible {
   visibility: visible;
 }
@@ -2185,16 +2181,8 @@ select {
   left: 1rem;
 }
 
-.right-0 {
-  right: 0px;
-}
-
 .right-auto {
   right: auto;
-}
-
-.top-1\/2 {
-  top: 50%;
 }
 
 .top-4 {
@@ -2638,11 +2626,6 @@ select {
 
 .-translate-y-1 {
   --tw-translate-y: -0.25rem;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-
-.-translate-y-1\/2 {
-  --tw-translate-y: -50%;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -3179,10 +3162,6 @@ select {
   border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
 }
 
-.border-white\/10 {
-  border-color: rgb(255 255 255 / 0.1);
-}
-
 .border-white\/80 {
   border-color: rgb(255 255 255 / 0.8);
 }
@@ -3190,11 +3169,6 @@ select {
 .border-yellow-200 {
   --tw-border-opacity: 1;
   border-color: rgb(254 240 138 / var(--tw-border-opacity, 1));
-}
-
-.bg-\[\#F59E0B\] {
-  --tw-bg-opacity: 1;
-  background-color: rgb(245 158 11 / var(--tw-bg-opacity, 1));
 }
 
 .bg-accent-600 {
@@ -3970,26 +3944,6 @@ select {
   letter-spacing: 0.05em;
 }
 
-.text-\[\#0B1F24\] {
-  --tw-text-opacity: 1;
-  color: rgb(11 31 36 / var(--tw-text-opacity, 1));
-}
-
-.text-\[\#0F766E\] {
-  --tw-text-opacity: 1;
-  color: rgb(15 118 110 / var(--tw-text-opacity, 1));
-}
-
-.text-\[\#14B8A6\] {
-  --tw-text-opacity: 1;
-  color: rgb(20 184 166 / var(--tw-text-opacity, 1));
-}
-
-.text-\[\#F59E0B\] {
-  --tw-text-opacity: 1;
-  color: rgb(245 158 11 / var(--tw-text-opacity, 1));
-}
-
 .text-amber-600 {
   --tw-text-opacity: 1;
   color: rgb(217 119 6 / var(--tw-text-opacity, 1));
@@ -4263,10 +4217,6 @@ select {
   opacity: 0;
 }
 
-.opacity-10 {
-  opacity: 0.1;
-}
-
 .opacity-100 {
   opacity: 1;
 }
@@ -4345,13 +4295,13 @@ select {
   box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
 
-.ring-teal-500\/20 {
-  --tw-ring-color: rgb(20 184 166 / 0.2);
-}
-
 .ring-teal-500 {
   --tw-ring-opacity: 1;
   --tw-ring-color: rgb(20 184 166 / var(--tw-ring-opacity, 1));
+}
+
+.ring-teal-500\/20 {
+  --tw-ring-color: rgb(20 184 166 / 0.2);
 }
 
 .blur {

@@ -18,7 +18,7 @@ undraw SVG illustrations.  All 12 editable sections rendered.
             {# Title #}
             <h1 id="hero-2026-title" class="hero-2026__title text-5xl md:text-7xl font-extrabold mb-4 tracking-tight animate-in" style="animation-delay:0.06s">
                 {{ page.hero_title }}
-                {% if page.conference_year %}<span class="text-[#14B8A6]">{{ page.conference_year }}</span>{% endif %}
+                {% if page.conference_year %}<span style="color:var(--theme-secondary)">{{ page.conference_year }}</span>{% endif %}
             </h1>
 
             {# Subtitle #}
@@ -33,13 +33,13 @@ undraw SVG illustrations.  All 12 editable sections rendered.
             <div class="flex flex-wrap justify-center gap-6 text-lg mb-8 opacity-85 animate-in" style="animation-delay:.15s">
                 {% if display_dates %}
                 <span class="inline-flex items-center gap-2">
-                    <svg class="w-5 h-5 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    <svg class="w-5 h-5" style="color:var(--theme-secondary)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                     {{ display_dates }}
                 </span>
                 {% endif %}
                 {% if display_venue %}
                 <span class="inline-flex items-center gap-2">
-                    <svg class="w-5 h-5 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <svg class="w-5 h-5" style="color:var(--theme-secondary)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     {{ display_venue }}
                 </span>
                 {% endif %}
@@ -189,18 +189,6 @@ plainly in the hero above and the footer below.{% endcomment %}
                 </div>
                 {% endif %}
             </div>
-            <div class="info-layout__visual flex justify-center">
-                {% comment %}height="auto" is not a valid intrinsic size -- the
-                browser ignored it and reserved no space, so this illustration
-                shoved the section below it down as it arrived. The numbers are
-                the SVG's own viewBox ratio; CSS still controls the rendered
-                size.{% endcomment %}
-                <img src="{% static 'assets/2026/svg/idea.svg' %}"
-                     alt="Conference idea illustration"
-                     class="section-illustration info-layout__illustration"
-                     width="939" height="838"
-                     loading="lazy" decoding="async">
-            </div>
         </div>
     </div>
 </section>
@@ -286,15 +274,6 @@ plainly in the hero above and the footer below.{% endcomment %}
                 {% endif %}
             </div>
 
-            {# Illustration side #}
-            <div class="flex justify-center">
-                <img src="{% static 'assets/2026/svg/showing-support.svg' %}"
-                     alt="Online community illustration"
-                     class="section-illustration"
-                     width="661" height="514"
-                     loading="lazy" decoding="async"
-                     style="max-width:360px;height:auto">
-            </div>
         </div>
     </div>
 </section>
@@ -413,14 +392,6 @@ listed: a homepage promising grants nobody can apply for is worse than silence.
 
 {% if page.year_navigation_title %}
 <section id="archive" class="section-2026 dark-section relative overflow-hidden js-reveal-2026">
-    {# Decorative stars illustration — background, faded #}
-    <img src="{% static 'assets/2026/svg/stars.svg' %}"
-         alt="" aria-hidden="true"
-         class="absolute right-0 top-1/2 -translate-y-1/2 opacity-10 pointer-events-none"
-         width="800" height="589"
-         loading="lazy" decoding="async"
-         style="max-width:420px;height:auto">
-
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <h2 class="section-title-2026">{{ page.year_navigation_title }}</h2>
         {% if page.year_navigation_description %}
@@ -434,12 +405,12 @@ listed: a homepage promising grants nobody can apply for is worse than silence.
             {% for year, info in available_years.items %}
             <a href="{% if year == current_year %}/{% else %}/{{ year }}/{% endif %}"
                class="year-card block text-center{% if year == conference_year %} year-current{% endif %}">
-                <span class="block text-3xl font-extrabold mb-1 {% if year == conference_year %}text-[#F59E0B]{% else %}text-white{% endif %}">
+                <span class="block text-3xl font-extrabold mb-1 {% if year == conference_year %}theme-text-accent{% else %}text-white{% endif %}">
                     {{ year }}
                 </span>
                 <span class="block text-sm" style="color:var(--theme-text-light)">{{ info.name }}</span>
                 {% if year == current_year %}
-                <span class="inline-block mt-2 text-xs px-3 py-1 rounded-full bg-[#F59E0B] text-[#0B1F24] font-bold">Current</span>
+                <span class="inline-block mt-2 text-xs px-3 py-1 font-bold" style="background:var(--theme-secondary);color:#241803;border-radius:var(--theme-radius-sm)">Current</span>
                 {% endif %}
             </a>
             {% endfor %}
