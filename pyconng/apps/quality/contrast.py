@@ -89,6 +89,12 @@ CHECKED_PAIRS = (
         "hero countdown figure", "--theme-secondary", "--theme-dark",
         minimum=3.0, selector=".countdown-value",
     ),
+    # The muted grey, on both grounds it is used over. Declared as a pair after
+    # the literal it replaced turned out to be 4.29:1 on the light band: it had
+    # been checked against #F1F4F1 and the band later became the resist cream,
+    # which is warmer and darker. Checking one ground is how that happens.
+    Pair("muted text on the light band", "--theme-muted", "--theme-bg-light"),
+    Pair("muted text on white", "--theme-muted", "#ffffff"),
 )
 
 
@@ -107,8 +113,15 @@ DARK_GROUND_TEXT = (
     (".hero-2026__kicker", "--theme-dark", 4.5),
     (".footer-2026__mark", "--theme-dark", 3.0),
     (".footer-2026__heading", "--theme-dark", 4.5),
-    (".footer-2026__bottom", "--theme-dark", 4.5),
+    (".footer-2026__base", "--theme-dark", 4.5),
     (".footer-2026__signup-title", "--theme-dark-2", 3.0),
+    # The one entry whose real ground is not the token. The field is a 6% white
+    # fill over the band, so what the placeholder actually sits on is lighter
+    # than --theme-dark-2 and the true ratio is about a point lower than the one
+    # computed here. Compositing that properly means tracking alpha through the
+    # cascade; raising the bar instead is the honest approximation, and it is
+    # written down rather than left for someone to discover.
+    (".newsletter-input::placeholder", "--theme-dark-2", 5.5),
 )
 
 

@@ -426,6 +426,26 @@ class ContrastTests(TestCase):
         self.assertTrue(passes)
         self.assertGreater(ratio, 12)
 
+    def test_every_dark_ground_selector_exists_in_some_stylesheet(self):
+        """
+        Guards the table against a typo.
+
+        A selector no stylesheet defines is skipped, which is right across
+        themes -- 2024 has no .hero-2026__title -- and indistinguishable from a
+        misspelling, which is wrong everywhere. The first draft of the table
+        said .footer-2026__bottom for a rule called .footer-2026__base, and the
+        check for it passed by checking nothing.
+        """
+        from quality.contrast import DARK_GROUND_TEXT
+
+        stylesheets = [css for _, css in self._themes()]
+        for selector, _, _ in DARK_GROUND_TEXT:
+            with self.subTest(selector=selector):
+                self.assertTrue(
+                    any(selector in css for css in stylesheets),
+                    f"{selector} is not defined by any theme",
+                )
+
     def test_every_dark_ground_rule_carries_a_readable_colour(self):
         from quality.contrast import audit_dark_ground_text
 

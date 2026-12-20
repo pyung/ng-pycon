@@ -159,3 +159,95 @@ class TravelSupportTests(TestCase):
             self.assertEqual(self.client.get("/").status_code, 200)
         # And it comes back once the table does.
         self.assertEqual(len(self.home.get_travel_support()), 1)
+
+
+class HeroActionTests(TestCase):
+    """
+    The two hero buttons, and the REPL voice on their labels.
+
+    The 2026 brand puts Python's own grammar underneath the cloth, and the two
+    hero actions are where it is most visible: get_ticket() rather than "Buy
+    tickets". That wording belongs to the editor, not the template, so the only
+    thing the template decides is how to set it -- a label written as a call is
+    given the mono face, and anything else is left as prose.
+    """
+
+    @classmethod
+    def setUpTestData(cls):
+        starts = timezone.localdate() + timedelta(days=60)
+        Edition.objects.update_or_create(
+            year=YEAR,
+            defaults={
+                "name": f"PyCon Nigeria {YEAR}",
+                "theme": "2026",
+                "is_current": True,
+                "is_published": True,
+                "starts_on": starts,
+                "ends_on": starts + timedelta(days=2),
+                "venue": "Landmark Event Center",
+            },
+        )
+        root = Page.objects.get(depth=1)
+        home = HomePage(title=f"PyCon Nigeria {YEAR}", slug="home-hero")
+        root.add_child(instance=home)
+        home.save_revision().publish()
+        site = Site.objects.get(is_default_site=True)
+        site.root_page = home
+        site.save()
+        cls.home_pk = home.pk
+
+    def setUp(self):
+        invalidate()
+        self.home = HomePage.objects.get(pk=self.home_pk)
+
+    def _render(self, **fields):
+        for name, value in fields.items():
+            setattr(self.home, name, value)
+        self.home.save()
+        self.home.save_revision().publish()
+        return self.client.get("/").content.decode()
+
+    def test_a_call_shaped_label_is_set_in_the_mono_face(self):
+        html = self._render(
+            hero_primary_button_text="get_ticket()",
+            hero_primary_button_url="https://example.com/tickets",
+            hero_secondary_button_text="submit_talk()",
+            hero_secondary_button_url="https://example.com/cfp",
+        )
+        self.assertIn("get_ticket()", html)
+        self.assertIn("submit_talk()", html)
+        self.assertIn("btn-gold btn-call", html)
+        self.assertIn("btn-outline btn-call", html)
+
+    def test_a_prose_label_is_left_alone(self):
+        """
+        Including one that merely ends in a bracket. The test is the last two
+        characters together, so "Tickets (free)" is prose and stays prose.
+        """
+        html = self._render(
+            hero_primary_button_text="Tickets (free)",
+            hero_primary_button_url="https://example.com/tickets",
+            hero_secondary_button_text="Call for Papers",
+            hero_secondary_button_url="https://example.com/cfp",
+        )
+        self.assertIn("Tickets (free)", html)
+        self.assertNotIn("btn-call", html)
+
+    def test_the_secondary_button_needs_its_url_to_appear(self):
+        """A label on its own renders nothing -- a button with no destination."""
+        html = self._render(
+            hero_secondary_button_text="submit_talk()",
+            hero_secondary_button_url="",
+        )
+        self.assertNotIn("submit_talk()", html)
+
+    def test_the_hero_is_a_left_column(self):
+        """
+        The cloth draws every tile and ring into the right third of its viewBox,
+        so the text has to stay out of that third. Centred, it did not.
+        """
+        html = self._render()
+        self.assertIn("hero-2026__content", html)
+        hero = html.split('<section class="hero-2026', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("text-center", hero)
+        self.assertNotIn("justify-center", hero)
