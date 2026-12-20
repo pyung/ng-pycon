@@ -35,10 +35,16 @@ THEME_WEBFONTS = {
         "&family=Inter:wght@300;400;500;600;700"
         "&display=swap"
     ),
+    # Adire. Space Grotesk for display -- geometric with just enough oddness to
+    # sit beside the tile work -- Inter for body, and JetBrains Mono for the
+    # second layer: code blocks, section markers, the CFP pages. Three families
+    # is one more than usual, and the mono earns it by carrying the programmer
+    # voice the pattern deliberately does not.
     "2026": (
         "https://fonts.googleapis.com/css2"
-        "?family=Source+Sans+3:wght@400;500;600;700"
-        "&family=Syne:wght@500;600;700;800"
+        "?family=Space+Grotesk:wght@500;600;700"
+        "&family=Inter:wght@400;500;600;700"
+        "&family=JetBrains+Mono:wght@400;500;700"
         "&display=swap"
     ),
 }

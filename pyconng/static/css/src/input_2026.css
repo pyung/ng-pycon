@@ -136,17 +136,17 @@
 .theme-nav-link:hover {
   background-color: transparent;
   color: var(--nav-text-hover);
-  box-shadow: inset 0 -2px 0 var(--theme-secondary, #3DDC84);
+  box-shadow: inset 0 -2px 0 var(--theme-secondary, #D4A040);
 }
 .theme-nav-link[aria-current="page"] {
   color: var(--nav-text);
-  box-shadow: inset 0 -2px 0 var(--theme-secondary, #3DDC84);
+  box-shadow: inset 0 -2px 0 var(--theme-secondary, #D4A040);
 }
 .nav-dropdown-trigger { position: relative; }
 .nav-dropdown-active {
   background-color: transparent !important;
   color: var(--nav-text) !important;
-  box-shadow: inset 0 -2px 0 var(--theme-secondary, #3DDC84);
+  box-shadow: inset 0 -2px 0 var(--theme-secondary, #D4A040);
 }
 .nav-dropdown-panel { top: 100%; margin-top: 0; }
 .nav-dropdown-inner {
@@ -175,21 +175,21 @@
 .nav-dropdown-item:hover {
   background-color: var(--theme-bg-light, #F1F4F1);
   text-decoration: underline;
-  text-decoration-color: var(--theme-primary, #0E6B3D);
+  text-decoration-color: var(--theme-primary, #26397F);
   text-underline-offset: 3px;
 }
 /* The one lead action in the bar: spring fill, dark label, 8.87:1. */
 .theme-nav .theme-button {
-  background-color: var(--theme-secondary, #3DDC84);
-  color: #06281A;
-  border: 1.5px solid var(--theme-secondary, #3DDC84);
+  background-color: var(--theme-secondary, #D4A040);
+  color: #241803;
+  border: 1.5px solid var(--theme-secondary, #D4A040);
   border-radius: var(--theme-radius-md, 4px);
   font-weight: 600;
 }
 .theme-nav .theme-button:hover {
-  background-color: #2bc972;
-  color: #06281A;
-  border-color: #2bc972;
+  background-color: #BC8B30;
+  color: #241803;
+  border-color: #BC8B30;
 }
 .theme-nav span.bg-gray-200 {
   background-color: transparent !important;
@@ -335,80 +335,83 @@
 
 /* ========== 2026 Theme - Future Forward ========== */
 /* ===================== 2026 theme tokens =====================
-   One ground, one primary, one counterpart for dark surfaces and one accent
-   reserved for deadlines. The previous set ran a teal primary, a blue
-   secondary and an amber accent at full saturation, so nothing could be
-   emphasised because everything already was.
+   Adire: Yoruba indigo resist-dye. Indigo ground, resist-cream paper, one gold
+   for dark surfaces and a kola red kept for deadlines. The point of choosing a
+   craft tradition over a palette is that it extends past the website -- the
+   same tile system runs on badges, lanyards, signage and slides, which a set of
+   hex codes does not.
+
+   Python's own grammar is the second layer, not this one: see the .syn-* rules
+   further down. It carries the programmer voice in code blocks and section
+   markers without spending the page's whole attention budget.
 
    --theme-primary, --theme-secondary and --theme-accent are overridden per
-   edition by a <style> block the base template emits from the Edition record,
-   so these three are defaults rather than fixed values. Everything else here
-   is structural and needs a deploy to change. */
+   edition from the Edition record, so these three are defaults. Everything else
+   is structural and needs a deploy.
+
+   Every pair below was measured, not eyeballed. Two values moved after the
+   first pass: kola started at #C0462B and landed at 4.44:1 on its own tint,
+   which fails, so it darkened; gold started at #C9922E and was raised for the
+   same reason on the lighter indigo. */
 .theme-2026 {
-  --theme-font-heading: 'Syne', system-ui, sans-serif;
-  --theme-font-body: 'Source Sans 3', system-ui, sans-serif;
+  --theme-font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --theme-font-body: 'Inter', system-ui, sans-serif;
+  --theme-font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Deep green, on light grounds only. 6.1:1 on white, so it carries body
-     text and not just headings. */
-  --theme-primary: #0E6B3D;
-  --theme-primary-light: #3DDC84;
-  --theme-primary-mid: #0A512E;
-  --theme-primary-50: #f0f7f2;
-  --theme-primary-100: #d6ebdd;
-  --theme-primary-200: #a9d6bb;
-  --theme-primary-300: #74bb93;
-  --theme-primary-400: #3f9a6b;
-  --theme-primary-500: #16874c;
-  --theme-primary-600: #0E6B3D;
-  --theme-primary-700: #0A512E;
-  --theme-primary-800: #073a21;
-  --theme-primary-900: #052716;
+  /* Indigo, on light grounds only. 10.6:1 on white. */
+  --theme-primary: #26397F;
+  --theme-primary-light: #4C63B6;
+  --theme-primary-mid: #1E2D66;
+  --theme-primary-50: #F0F2F9;
+  --theme-primary-100: #DDE2F2;
+  --theme-primary-200: #BAC3E4;
+  --theme-primary-300: #8E9BD2;
+  --theme-primary-400: #6276BF;
+  --theme-primary-500: #3F55A3;
+  --theme-primary-600: #26397F;
+  --theme-primary-700: #1E2D66;
+  --theme-primary-800: #17245A;
+  --theme-primary-900: #101A42;
 
-  /* Spring: the primary's counterpart on dark grounds. Never on white, where
-     it fails contrast -- that is what --theme-primary is for. */
-  --theme-secondary: #3DDC84;
+  /* Gold: the counterpart on indigo grounds. 6.2:1 there, and never on white,
+     where it fails -- that is what --theme-primary is for. */
+  --theme-secondary: #D4A040;
 
-  /* Ochre, and deadlines alone. Its scarcity is the point: when it shows up,
-     something has a date attached. 5.9:1 on its own tint.
+  /* Kola red, and deadlines alone. Its scarcity is the point. 5.7:1 on its own
+     tint. A dark colour: only ever text on that tint, never a fill. */
+  --theme-accent: #A33C21;
+  --theme-accent-bg: #FAEEE6;
 
-     It is a DARK colour, so it is only ever text on a light tint -- never a
-     fill, and never a foreground on a dark ground. Four rules broke this when
-     the accent moved from amber to ochre (the hero countdown, the hero scroll
-     cue, a badge, and the footer hovers), each landing at 2.76:1. On dark
-     grounds the counterpart is --theme-secondary. */
-  --theme-accent: #8A4E06;
-  --theme-accent-bg: #FDF2E0;
+  /* Grounds and ink. Resist-cream for the alternating bands rather than a grey,
+     so the warmth of the cloth survives into the page. */
+  --theme-dark: #17245A;
+  --theme-dark-2: #101A42;
+  --theme-hairline: #2A3769;
+  --theme-text: #141726;
+  --theme-text-2: #2E3345;
+  --theme-muted: #5A5F74;
+  --theme-text-light: #B6BDD8;
+  --theme-bg-light: #EFE9DA;
+  --theme-line: #DDD5C2;
 
-  /* Grounds and ink. Near-black with a green cast so it sits with the primary
-     rather than fighting it; a cool off-white rather than cream. */
-  --theme-dark: #0D1711;
-  --theme-dark-2: #0A120D;
-  --theme-hairline: #1E2B23;
-  --theme-text: #0D1711;
-  --theme-text-2: #2E3A33;
-  --theme-muted: #5A6861;
-  --theme-text-light: #B9C7BE;
-  --theme-bg-light: #F1F4F1;
-  --theme-line: #DCE2DD;
+  /* Structure comes from hairlines and the tile grid, not stacked shadows. */
+  --theme-shadow-sm: 0 1px 2px rgba(20, 23, 38, 0.06);
+  --theme-shadow-md: 0 1px 3px rgba(20, 23, 38, 0.08);
+  --theme-shadow-lg: 0 2px 6px rgba(20, 23, 38, 0.08);
+  --theme-shadow-xl: 0 4px 12px rgba(20, 23, 38, 0.10);
 
-  /* Structure comes from hairlines and a grid, not from stacked shadows. */
-  --theme-shadow-sm: 0 1px 2px rgba(13, 23, 17, 0.06);
-  --theme-shadow-md: 0 1px 3px rgba(13, 23, 17, 0.08);
-  --theme-shadow-lg: 0 2px 6px rgba(13, 23, 17, 0.08);
-  --theme-shadow-xl: 0 4px 12px rgba(13, 23, 17, 0.10);
-
-  /* 4px on controls, square on structure. Soft corners on everything read as
-     generic; the old scale went to 32px. */
-  --theme-radius-sm: 3px;
-  --theme-radius-md: 4px;
-  --theme-radius-lg: 4px;
-  --theme-radius-xl: 6px;
+  /* Adire is drawn with a ruler and a comb. Square edges suit it; the 4px is
+     for controls alone. */
+  --theme-radius-sm: 2px;
+  --theme-radius-md: 3px;
+  --theme-radius-lg: 3px;
+  --theme-radius-xl: 4px;
 }
 
 [data-theme="2026"] {
-  --theme-font-heading: 'Syne', system-ui, sans-serif;
-  --theme-font-body: 'Source Sans 3', system-ui, sans-serif;
-  --theme-font-mono: 'JetBrains Mono', 'Consolas', monospace;
+  --theme-font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --theme-font-body: 'Inter', system-ui, sans-serif;
+  --theme-font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --theme-text-xs: 0.75rem;
   --theme-text-sm: 0.875rem;
   --theme-text-base: 1rem;
@@ -427,41 +430,40 @@
   --theme-spacing-2xl: 3rem;
   --theme-spacing-3xl: 4rem;
   --theme-spacing-4xl: 6rem;
-  --theme-radius-sm: 3px;
-  --theme-radius-md: 4px;
-  --theme-radius-lg: 4px;
-  --theme-radius-xl: 6px;
-  --theme-radius-2xl: 8px;
+  --theme-radius-sm: 2px;
+  --theme-radius-md: 3px;
+  --theme-radius-lg: 3px;
+  --theme-radius-xl: 4px;
+  --theme-radius-2xl: 6px;
   --theme-radius-full: 9999px;
-  /* Kept in step with .theme-2026 above on purpose. The palette audit in
-     quality/contrast.py models this exact cascade -- .theme-X on <body> beats
-     [data-theme="X"] on <html> -- and reports a token defined differently in
-     the two places, because that is a difference nobody sees until a page uses
-     the losing one. */
-  --theme-primary: #0E6B3D;
-  --theme-primary-50: #f0f7f2;
-  --theme-primary-100: #d6ebdd;
-  --theme-primary-200: #a9d6bb;
-  --theme-primary-300: #74bb93;
-  --theme-primary-400: #3f9a6b;
-  --theme-primary-500: #16874c;
-  --theme-primary-600: #0E6B3D;
-  --theme-primary-700: #0A512E;
-  --theme-primary-800: #073a21;
-  --theme-primary-900: #052716;
-  --theme-secondary: #3DDC84;
-  --theme-secondary-50: #eefbf3;
-  --theme-secondary-100: #cdf4de;
-  --theme-secondary-200: #9fe9c0;
-  --theme-secondary-300: #6fdfa2;
-  --theme-secondary-400: #3DDC84;
-  --theme-secondary-500: #2bc972;
-  --theme-secondary-600: #1fa85c;
-  --theme-secondary-700: #178447;
-  --theme-secondary-800: #116034;
-  --theme-secondary-900: #0b4324;
-  --theme-accent: #8A4E06;
-  --theme-accent-bg: #FDF2E0;
+  /* Kept in step with .theme-2026 above on purpose. The palette audit models
+     this exact cascade -- .theme-X on <body> beats [data-theme="X"] on <html> --
+     and reports a token defined differently in the two places, because that is
+     a difference nobody sees until a page uses the losing one. */
+  --theme-primary: #26397F;
+  --theme-primary-50: #F0F2F9;
+  --theme-primary-100: #DDE2F2;
+  --theme-primary-200: #BAC3E4;
+  --theme-primary-300: #8E9BD2;
+  --theme-primary-400: #6276BF;
+  --theme-primary-500: #3F55A3;
+  --theme-primary-600: #26397F;
+  --theme-primary-700: #1E2D66;
+  --theme-primary-800: #17245A;
+  --theme-primary-900: #101A42;
+  --theme-secondary: #D4A040;
+  --theme-secondary-50: #FBF4E6;
+  --theme-secondary-100: #F6E7C4;
+  --theme-secondary-200: #EDD197;
+  --theme-secondary-300: #E3BC6B;
+  --theme-secondary-400: #D4A040;
+  --theme-secondary-500: #BC8B30;
+  --theme-secondary-600: #9C7227;
+  --theme-secondary-700: #7B591E;
+  --theme-secondary-800: #5A4116;
+  --theme-secondary-900: #3C2B0E;
+  --theme-accent: #A33C21;
+  --theme-accent-bg: #FAEEE6;
 }
 
 .theme-2026 h1, .theme-2026 h2, .theme-2026 h3, .theme-2026 h4 { font-family: var(--theme-font-heading); letter-spacing: -0.03em; }
@@ -476,12 +478,16 @@ body.theme-2026 {
 }
 /* ---------- hero ----------
    The depth used to come from four stacked gradients: three tinted radial
-   washes, a dot tile and a darkening overlay on top. It read as a filter rather
-   than a design, and it is the single clearest tell of a generated page.
+   washes, a dot tile and a darkening overlay on top. That reads as a filter
+   rather than a design.
 
-   It comes from a drawing now -- the Lagos lagoon, the city the conference is
-   in: skyline, the bridge, water. Line work rather than photography, so it is
-   legible at any width, costs no image request, and carries no licence. */
+   It is cloth now. Adire is indigo resist-dye: a tile repeated across a field,
+   with the dye blooming outward where the resist did not hold. Drawn as one
+   SVG pattern plus a handful of motifs, so it costs no image request, stays
+   legible at any width, and carries no licence to chase.
+
+   The tile is also the thing that changes between editions. Same system, new
+   pattern -- which is how adire itself works. */
 .theme-2026 .hero-2026 {
   background-color: var(--theme-dark);
   display: flex;
@@ -490,35 +496,64 @@ body.theme-2026 {
   position: relative;
   overflow: hidden;
   padding-top: 5.5rem;
-  padding-bottom: 15rem;
+  padding-bottom: 7rem;
   isolation: isolate;
 }
 .theme-2026 .hero-2026 > .max-w-7xl { position: relative; z-index: 1; }
 
-.theme-2026 .hero-scene {
+.theme-2026 .hero-cloth {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 27rem;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
+  opacity: .5;
 }
-.theme-2026 .hero-scene svg { display: block; width: 100%; height: 100%; }
-/* Four things move, all slowly and none of them load-bearing. The skyline and
-   bridge drift against each other for parallax; lights and water are offset so
-   nothing pulses in unison. */
-.theme-2026 .hero-scene .twk { animation: twinkle2026 5.5s ease-in-out infinite; }
-.theme-2026 .hero-scene .twk:nth-of-type(2n) { animation-duration: 7s; animation-delay: 1.4s; }
-.theme-2026 .hero-scene .twk:nth-of-type(3n) { animation-duration: 9s; animation-delay: 2.9s; }
-.theme-2026 .hero-scene .drift-a { animation: drift2026 46s ease-in-out infinite; }
-.theme-2026 .hero-scene .drift-b { animation: drift2026 62s ease-in-out infinite reverse; }
-.theme-2026 .hero-scene .water line { animation: shimmer2026 11s linear infinite; }
-.theme-2026 .hero-scene .water line:nth-of-type(2n) { animation-duration: 15s; animation-direction: reverse; }
-.theme-2026 .hero-scene .water line:nth-of-type(3n) { animation-duration: 19s; }
-@keyframes twinkle2026 { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.95; } }
-@keyframes drift2026 { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-16px); } }
-@keyframes shimmer2026 { 0% { transform: translateX(0); } 100% { transform: translateX(28px); } }
+.theme-2026 .hero-cloth svg { display: block; width: 100%; height: 100%; }
+/* Three motions, all slow, none of them carrying meaning. Tiles breathe on
+   offset cycles so no two brighten together; the field drifts diagonally, the
+   way a printed cloth never quite lines up; and the rings spread outward like
+   dye finding its edge. */
+.theme-2026 .hero-cloth .tile { animation: cloth-breathe 9s ease-in-out infinite; }
+.theme-2026 .hero-cloth .tile:nth-of-type(3n) { animation-duration: 12s; animation-delay: 1.4s; }
+.theme-2026 .hero-cloth .tile:nth-of-type(4n) { animation-duration: 15s; animation-delay: 2.8s; }
+.theme-2026 .hero-cloth .weave { animation: cloth-weave 34s linear infinite; }
+.theme-2026 .hero-cloth .ring { transform-origin: center; animation: cloth-spread 7s ease-out infinite; }
+.theme-2026 .hero-cloth .ring.r2 { animation-delay: 1.1s; }
+.theme-2026 .hero-cloth .ring.r3 { animation-delay: 2.2s; }
+.theme-2026 .hero-cloth .ring.r4 { animation-delay: 3.3s; }
+@keyframes cloth-breathe { 0%, 100% { opacity: .30; } 50% { opacity: .95; } }
+@keyframes cloth-weave { 0% { transform: translate(0, 0); } 100% { transform: translate(-80px, -80px); } }
+@keyframes cloth-spread {
+  0% { transform: scale(.25); opacity: 0; }
+  18% { opacity: .85; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+/* ---------- the second layer: Python's own grammar ----------
+   Deliberately quiet. The cloth is the brand; this is the voice, and it belongs
+   in the places a programmer is already reading -- section markers, the CFP,
+   code. Used at full strength it would compete with the pattern and both would
+   lose. */
+/* Overrides .section-eyebrow-2026, which it is applied alongside: the mono face
+   and no letter-spacing, because tracking a monospace face fights what it is
+   for. Lower case too -- a comment is not shouted. */
+.theme-2026 .syn-marker {
+  font-family: var(--theme-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--theme-primary);
+}
+.theme-2026 .syn-marker::before { content: '# '; opacity: .55; }
+.theme-2026 .syn-call {
+  font-family: var(--theme-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--theme-primary);
+}
+.theme-2026 .syn-prompt { font-family: var(--theme-font-mono); color: var(--theme-secondary); }
+
 @keyframes marquee2026 { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
 /* ---------- ticker ----------
@@ -553,11 +588,13 @@ body.theme-2026 {
 /* Movement is never the only way anything is conveyed here, so turning it down
    costs nothing: the drawing stays, the ticker simply stops. */
 @media (prefers-reduced-motion: reduce) {
-  .theme-2026 .hero-scene .twk,
-  .theme-2026 .hero-scene .drift-a,
-  .theme-2026 .hero-scene .drift-b,
-  .theme-2026 .hero-scene .water line,
+  .theme-2026 .hero-cloth .tile,
+  .theme-2026 .hero-cloth .weave,
+  .theme-2026 .hero-cloth .ring,
   .theme-2026 .ticker-2026__track { animation: none; }
+  /* The rings exist to bloom. Held still they would be invisible, so they
+     settle at a readable size instead of vanishing. */
+  .theme-2026 .hero-cloth .ring { opacity: .5; transform: scale(1); }
 }
 .theme-2026 .hero-2026__kicker {
   font-family: var(--theme-font-heading);
@@ -632,7 +669,7 @@ body.theme-2026 {
    class is a template change and belongs in the next pass. */
 .theme-2026 .btn-gold {
   background: var(--theme-secondary);
-  color: #06281A;
+  color: #241803;
   min-height: 52px;
   padding: 0 1.75rem;
   display: inline-flex;
@@ -646,23 +683,30 @@ body.theme-2026 {
   transition: all 0.3s ease;
   box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
 }
-.theme-2026 .btn-gold:hover { background: #2bc972; color: #06281A; }
+.theme-2026 .btn-gold:hover { background: #BC8B30; color: #241803; }
 .theme-2026 .btn-gold:focus-visible {
   outline: 3px solid var(--theme-secondary);
   outline-offset: 3px;
 }
+/* The secondary action, and it only ever appears on the indigo hero. It used
+   --theme-primary-light, which is a mid indigo: readable on white and 2.62:1 on
+   the ground it actually sits on. The resist cream is the right counterpart
+   here, at 12:1, and it is what the cloth itself uses. */
 .theme-2026 .btn-outline {
   background: transparent;
-  color: var(--theme-primary-light);
-  border: 2px solid var(--theme-primary-light);
-  padding: 1rem 2.5rem;
-  border-radius: 50px;
-  font-weight: 700;
+  color: var(--theme-bg-light);
+  border: 1.5px solid rgba(239, 233, 218, .34);
+  min-height: 52px;
+  padding: 0 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--theme-radius-md);
+  font-weight: 600;
   font-family: var(--theme-font-heading);
   text-decoration: none;
-  display: inline-block;
-  transition: all 0.3s ease;
 }
+.theme-2026 .btn-outline:hover { border-color: var(--theme-bg-light); }
 .theme-2026 .btn-outline:hover { background: var(--theme-primary-light); color: var(--theme-dark); }
 .theme-2026 .btn-outline:focus-visible {
   outline: 3px solid var(--theme-primary-300);
@@ -916,7 +960,7 @@ body.theme-2026 {
   left: 50%;
   transform: translateX(-50%);
   background: var(--theme-secondary);
-  color: #06281A;
+  color: #241803;
   font-size: 0.7rem;
   font-weight: 800;
   font-family: var(--theme-font-heading);
@@ -1287,10 +1331,7 @@ body.theme-2026 {
 [data-theme="2026"] .auth-form-button { background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary)); transition: all 0.3s ease; }
 [data-theme="2026"] .auth-form-button:hover { transform: translateY(-1px); box-shadow: var(--theme-shadow-lg); }
 @media (max-width: 768px) {
-  /* The scene shrinks with the padding that clears it, or the skyline would be
-     cropped to a band of windows. */
-  .theme-2026 .hero-2026 { min-height: auto; padding-top: 4.5rem; padding-bottom: 9.5rem; }
-  .theme-2026 .hero-scene { height: 17rem; }
+  .theme-2026 .hero-2026 { min-height: auto; padding-top: 4.5rem; padding-bottom: 4.5rem; }
   .theme-2026 .section-2026 { padding: 3.5rem 0; }
   .theme-2026 .section-head-2026 { margin-bottom: 1.75rem; }
   .theme-2026 .support-2026 { gap: 1.75rem; }

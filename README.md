@@ -188,10 +188,21 @@ or its image alt text. Run it against real content with:
 | `python manage.py issue_free_tickets` | Issue them. Idempotent, so safe to run again |
 | `python manage.py notify_ticket_waitlist --dry-run` | Who would be told a place has opened up |
 | `python manage.py notify_ticket_waitlist` | Tell them, at most one per free place |
+| `python manage.py export_badges --out badges.pdf` | Print-ready badges, four to an A4 sheet |
+| `python manage.py export_badges --role speaker` | One role only, for a separate print run |
+| `python manage.py export_badges --checked-in` | Reprints for people already through the door |
 
 Sale windows, the transfer cutoff, the refund policy and the invoice details all
 live on **Tickets → Settings** in the admin, one record per edition, so none of
 them needs a deploy.
+
+**Badges** are generated, not designed each year. `tickets/badges.py` draws them
+with `visas/pdf.py` and the QR from `tickets/qr.py`, so a badge needs no design
+tool and no image: the edition's adire band, the attendee's name, their role read
+from their records, and the QR a door scanner opens — with the check-in code
+printed beneath it, because a scanner fails at least once at every event and ten
+characters can be typed. **Print at 100% with no scaling**, or the QR may not
+scan.
 
 ---
 

@@ -96,59 +96,58 @@ undraw SVG illustrations.  All 12 editable sections rendered.
         </div>
     </div>
 
-    {% comment %}The Lagos lagoon: skyline, the bridge, water. Inline rather
-    than an <img> because it is above the fold -- an image here is a request the
-    page waits on to look finished -- and because the lights and water animate,
-    which an <img> cannot do. Decorative, so hidden from assistive tech.{% endcomment %}
-    <div class="hero-scene" aria-hidden="true">
-        <svg viewBox="0 0 1400 430" preserveAspectRatio="xMidYMax slice" focusable="false">
-            <g fill="var(--theme-secondary)">
-                <circle class="twk" cx="980" cy="38" r="1.6"/>
-                <circle class="twk" cx="1088" cy="74" r="2"/>
-                <circle class="twk" cx="1196" cy="30" r="1.4"/>
-                <circle class="twk" cx="1270" cy="96" r="1.8"/>
-                <circle class="twk" cx="1340" cy="52" r="1.5"/>
-                <circle class="twk" cx="1130" cy="140" r="1.4"/>
-                <circle class="twk" cx="1022" cy="112" r="1.6"/>
-                <circle class="twk" cx="1316" cy="162" r="1.7"/>
+    {% comment %}Adire: a resist-dye tile repeated across the field, with the dye
+    blooming outward where the resist did not hold. Inline rather than an <img>
+    because it is above the fold -- an image here is a request the page waits on
+    to look finished -- and because it animates, which an image cannot.
+
+    The tile is what changes between editions: same system, new pattern, which
+    is how adire itself works. Decorative, so hidden from assistive tech.
+    {% endcomment %}
+    <div class="hero-cloth" aria-hidden="true">
+        <svg viewBox="0 0 1400 620" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+                <pattern id="adire-field" width="80" height="80" patternUnits="userSpaceOnUse">
+                    <path d="M0 0h80v80H0z" fill="none" stroke="#5A6CB8" stroke-width="1" stroke-opacity=".5"/>
+                    <path d="M40 14v52M14 40h52" stroke="#5A6CB8" stroke-width="1" stroke-opacity=".35"/>
+                    <circle cx="40" cy="40" r="9" fill="none" stroke="#7E8FD4" stroke-width="1.5" stroke-opacity=".55"/>
+                    <circle cx="0" cy="0" r="4" fill="#7E8FD4" fill-opacity=".4"/>
+                    <circle cx="80" cy="0" r="4" fill="#7E8FD4" fill-opacity=".4"/>
+                    <circle cx="0" cy="80" r="4" fill="#7E8FD4" fill-opacity=".4"/>
+                    <circle cx="80" cy="80" r="4" fill="#7E8FD4" fill-opacity=".4"/>
+                </pattern>
+            </defs>
+            <g class="weave"><rect x="-120" y="-120" width="1680" height="900" fill="url(#adire-field)"/></g>
+
+            {% comment %}Olokun-style concentric rings: the dye spreading.{% endcomment %}
+            <g transform="translate(1135 160)" fill="none" stroke="#D4A040" stroke-width="2">
+                <circle class="ring" r="34"/><circle class="ring r2" r="34"/>
+                <circle class="ring r3" r="34"/><circle class="ring r4" r="34"/>
             </g>
-            <g class="drift-a" stroke="#203A2B" stroke-width="1.6" fill="none">
-                <path d="M40 300V196h46v104M86 300V236h30v64M116 300V168h54v132M170 300V212h38v88M208 300V118h64v182M272 300V184h34v116M306 300V228h48v72M354 300V156h28v144M382 300V204h58v96M440 300V248h36v52M476 300V140h42v160M518 300V222h52v78M570 300V258h40v42"/>
-                <path d="M208 118l32-26 32 26M354 156l14-18 14 18" stroke="#2A4C38"/>
+            <g transform="translate(1300 452)" fill="none" stroke="#EFE9DA" stroke-width="1.8">
+                <circle class="ring r2" r="26"/><circle class="ring r4" r="26"/>
             </g>
-            <g class="drift-a" fill="var(--theme-secondary)" opacity=".55">
-                <rect class="twk" x="222" y="140" width="4" height="6"/>
-                <rect class="twk" x="240" y="164" width="4" height="6"/>
-                <rect class="twk" x="256" y="140" width="4" height="6"/>
-                <rect class="twk" x="128" y="192" width="4" height="6"/>
-                <rect class="twk" x="148" y="216" width="4" height="6"/>
-                <rect class="twk" x="532" y="246" width="4" height="6"/>
-                <rect class="twk" x="552" y="268" width="4" height="6"/>
-                <rect class="twk" x="492" y="168" width="4" height="6"/>
-            </g>
-            <g class="drift-b" stroke="#203A2B" stroke-width="1.6" fill="none">
-                <path d="M612 262h788"/>
-                <path d="M612 268h788" stroke="#182C20"/>
-                <path d="M660 268v32M740 268v32M820 268v32M900 268v32M980 268v32M1060 268v32M1140 268v32M1220 268v32M1300 268v32M1380 268v32"/>
-                <path d="M740 262v-44M1060 262v-44" stroke="#2A4C38"/>
-                <path d="M660 240q80-40 160 0M980 240q80-40 160 0" stroke="#2A4C38" stroke-width="1.2"/>
-            </g>
-            <g class="drift-b" fill="var(--theme-secondary)" opacity=".5">
-                <circle class="twk" cx="700" cy="258" r="1.8"/>
-                <circle class="twk" cx="860" cy="258" r="1.8"/>
-                <circle class="twk" cx="1020" cy="258" r="1.8"/>
-                <circle class="twk" cx="1180" cy="258" r="1.8"/>
-                <circle class="twk" cx="1340" cy="258" r="1.8"/>
-            </g>
-            <g class="water" stroke="#1A2E22" stroke-width="1.4" stroke-linecap="round">
-                <line x1="60" y1="318" x2="190" y2="318"/><line x1="250" y1="332" x2="430" y2="332"/>
-                <line x1="500" y1="320" x2="610" y2="320"/><line x1="680" y1="338" x2="860" y2="338"/>
-                <line x1="920" y1="324" x2="1040" y2="324"/><line x1="1110" y1="340" x2="1300" y2="340"/>
-                <line x1="120" y1="356" x2="300" y2="356"/><line x1="380" y1="368" x2="520" y2="368"/>
-                <line x1="600" y1="358" x2="790" y2="358"/><line x1="860" y1="372" x2="1010" y2="372"/>
-                <line x1="1080" y1="360" x2="1260" y2="360"/><line x1="200" y1="392" x2="420" y2="392"/>
-                <line x1="520" y1="404" x2="700" y2="404"/><line x1="800" y1="394" x2="990" y2="394"/>
-                <line x1="1060" y1="406" x2="1280" y2="406"/>
+
+            <g fill="none" stroke="#8FA0E0" stroke-width="2" stroke-linecap="round">
+                <g class="tile" transform="translate(980 64)">
+                    <path d="M0 0h58M0 12h58M0 24h58"/><path d="M0 36h58" stroke="#D4A040"/>
+                </g>
+                <g class="tile" transform="translate(1252 100)">
+                    <path d="M0 24 12 0l12 24zM30 24 42 0l12 24z"/>
+                </g>
+                <g class="tile" transform="translate(906 470)">
+                    <path d="M6 6 30 30M30 6 6 30M44 6l24 24M68 6 44 30"/>
+                </g>
+                <g class="tile" transform="translate(1060 536)">
+                    <circle cx="14" cy="14" r="11"/><circle cx="46" cy="14" r="11"/><circle cx="30" cy="40" r="11"/>
+                </g>
+                <g class="tile" transform="translate(1208 258)">
+                    <path d="M0 0v46M14 6v34M28 0v46M42 6v34" stroke="#D4A040"/>
+                </g>
+                <g class="tile" transform="translate(860 210)">
+                    <path d="M4 20a16 16 0 0 1 32 0 16 16 0 0 0 32 0"/>
+                    <path d="M4 38a16 16 0 0 1 32 0 16 16 0 0 0 32 0"/>
+                </g>
             </g>
         </svg>
     </div>
@@ -212,7 +211,7 @@ plainly in the hero above and the footer below.{% endcomment %}
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="section-head-2026">
             <div>
-                <span class="section-eyebrow-2026">What to expect</span>
+                <span class="section-eyebrow-2026 syn-marker">what to expect</span>
                 <h2 class="section-title-2026">Three days, three tracks</h2>
                 <p class="section-lead-2026">Keynotes, workshops, sprints, and space to connect with the community.</p>
             </div>
@@ -306,7 +305,7 @@ plainly in the hero above and the footer below.{% endcomment %}
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
         <div class="section-head-2026">
             <div>
-                <span class="section-eyebrow-2026">Tickets</span>
+                <span class="section-eyebrow-2026 syn-marker">tickets</span>
                 <h2 class="section-title-2026">Pick what fits</h2>
                 <p class="section-subtitle">One price, all three days. The student rate asks for your institution and ID before payment.</p>
             </div>
@@ -348,7 +347,7 @@ listed: a homepage promising grants nobody can apply for is worse than silence.
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="section-head-2026">
             <div>
-                <span class="section-eyebrow-2026">Getting here</span>
+                <span class="section-eyebrow-2026 syn-marker">getting here</span>
                 <h2 class="section-title-2026">We would rather you came</h2>
                 <p class="section-lead-2026">
                     Money and paperwork stop more people attending than anything on

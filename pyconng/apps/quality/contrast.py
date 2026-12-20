@@ -57,7 +57,10 @@ CHECKED_PAIRS = (
         ".deadline notice text", "--theme-accent", "--theme-accent-bg",
         selector="--theme-accent-bg",
     ),
-    Pair(".btn-outline label", "--theme-primary-light", "--theme-dark"),
+    # The secondary action on the dark hero. Named for the token the rule uses,
+    # which moved when --theme-primary-light turned out to be a mid indigo that
+    # fails on the ground this button actually sits on.
+    Pair(".btn-outline label", "--theme-bg-light", "--theme-dark"),
     Pair(".dark-section body text", "--theme-text-light", "--theme-dark"),
     Pair("page body text", "--theme-text", "--theme-bg-light"),
     # Hover states on the dark footer. Added because the accent moving from

@@ -32,6 +32,22 @@ import zlib
 #: A4 in points, which is what an embassy in Lagos or Berlin expects to print.
 A4 = (595.28, 841.89)
 
+
+def rgb(colour):
+    """
+    A hex colour as the three 0-1 numbers a PDF operator wants.
+
+    PDF has no named colours and no hex: ``0.09 0.14 0.35`` is how you say
+    #17245A. Accepts ``#rgb`` and ``#rrggbb`` so the caller can paste the same
+    values the stylesheet uses.
+    """
+    value = str(colour or "").lstrip("#")
+    if len(value) == 3:
+        value = "".join(c * 2 for c in value)
+    if len(value) != 6:
+        raise ValueError(f"Not a hex colour: {colour!r}")
+    return tuple(int(value[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+
 HELVETICA = "Helvetica"
 HELVETICA_BOLD = "Helvetica-Bold"
 HELVETICA_OBLIQUE = "Helvetica-Oblique"
@@ -278,6 +294,95 @@ class Document:
                     f"({_escape(line)}) Tj ET"
                 )
         self.y -= space_after
+
+    # -- absolute placement ------------------------------------------------
+    #
+    # Everything above flows: it writes down the page and the caller never says
+    # where. That is right for a letter and useless for a badge, which is a grid
+    # of fixed boxes on a sheet. These put a mark exactly where they are told,
+    # in PDF's own coordinates -- origin bottom-left, y upward.
+
+    def _fill(self, colour):
+        r, g, b = rgb(colour)
+        return f"{r:.4f} {g:.4f} {b:.4f} rg"
+
+    def _stroke(self, colour):
+        r, g, b = rgb(colour)
+        return f"{r:.4f} {g:.4f} {b:.4f} RG"
+
+    def rect(self, x, y, width, height, fill=None, stroke=None, line_width=1):
+        """A rectangle at an absolute position. Fill, outline, or both."""
+        ops = ["q"]
+        if fill:
+            ops.append(self._fill(fill))
+        if stroke:
+            ops.append(self._stroke(stroke))
+            ops.append(f"{line_width:.2f} w")
+        ops.append(f"{x:.2f} {y:.2f} {width:.2f} {height:.2f} re")
+        ops.append("B" if (fill and stroke) else ("f" if fill else "S"))
+        ops.append("Q")
+        self._ops.append(" ".join(ops))
+
+    def line(self, x1, y1, x2, y2, colour="#000000", width=1, cap=1):
+        """A straight line. ``cap`` 1 is round, which suits drawn marks."""
+        self._ops.append(
+            f"q {self._stroke(colour)} {width:.2f} w {cap} J "
+            f"{x1:.2f} {y1:.2f} m {x2:.2f} {y2:.2f} l S Q"
+        )
+
+    #: Control-point distance for approximating a quarter circle with a cubic
+    #: Bezier. PDF has no circle operator, so every ring here is four curves.
+    _KAPPA = 0.5522847498
+
+    def circle(self, cx, cy, radius, fill=None, stroke=None, line_width=1):
+        """A circle, drawn as the four Beziers PDF makes you draw."""
+        k = radius * self._KAPPA
+        ops = ["q"]
+        if fill:
+            ops.append(self._fill(fill))
+        if stroke:
+            ops.append(self._stroke(stroke))
+            ops.append(f"{line_width:.2f} w")
+        ops.append(f"{cx + radius:.2f} {cy:.2f} m")
+        ops.append(f"{cx + radius:.2f} {cy + k:.2f} {cx + k:.2f} {cy + radius:.2f} {cx:.2f} {cy + radius:.2f} c")
+        ops.append(f"{cx - k:.2f} {cy + radius:.2f} {cx - radius:.2f} {cy + k:.2f} {cx - radius:.2f} {cy:.2f} c")
+        ops.append(f"{cx - radius:.2f} {cy - k:.2f} {cx - k:.2f} {cy - radius:.2f} {cx:.2f} {cy - radius:.2f} c")
+        ops.append(f"{cx + k:.2f} {cy - radius:.2f} {cx + radius:.2f} {cy - k:.2f} {cx + radius:.2f} {cy:.2f} c")
+        ops.append("B" if (fill and stroke) else ("f" if fill else "S"))
+        ops.append("Q")
+        self._ops.append(" ".join(ops))
+
+    def text_at(self, text, x, y, font=HELVETICA, size=10.5, colour="#000000"):
+        """One line at an absolute position. Returns its width, for centring."""
+        self._ops.append(
+            f"q {self._fill(colour)} BT /{self._font_key(font)} {size:.2f} Tf "
+            f"{x:.2f} {y:.2f} Td ({_escape(text)}) Tj ET Q"
+        )
+        return text_width(text, font, size)
+
+    def text_centred_at(self, text, centre_x, y, font=HELVETICA, size=10.5, colour="#000000"):
+        """One line centred on ``centre_x``."""
+        width = text_width(text, font, size)
+        self.text_at(text, centre_x - width / 2, y, font=font, size=size, colour=colour)
+        return width
+
+    def fit_text_centred(self, text, centre_x, y, max_width, font=HELVETICA,
+                         size=10.5, min_size=7, colour="#000000"):
+        """
+        Centred text shrunk until it fits ``max_width``.
+
+        Names do not negotiate: a badge has one box and the name goes in it
+        whatever its length. Truncating somebody's name is worse than setting it
+        a point smaller, so this shrinks and only gives up at ``min_size``.
+        """
+        while size > min_size and text_width(text, font, size) > max_width:
+            size -= 0.5
+        self.text_centred_at(text, centre_x, y, font=font, size=size, colour=colour)
+        return size
+
+    def new_page(self):
+        """Start a new page. Only absolute placement makes this meaningful."""
+        self._new_page()
 
     def image(self, jpeg_bytes, width, height, x=None):
         """

@@ -12,6 +12,8 @@ the development URLs somebody pasted into the navigation menu, for instance --
 belong to `manage.py audit_frontend` against a real database, not to a test.
 """
 
+import re
+
 from django.test import SimpleTestCase, TestCase
 from wagtail.models import Page, Site
 
@@ -457,9 +459,35 @@ class RenderedPageAuditTests(TestCase):
         self.assertEqual(title.count("PyCon Nigeria"), 1)
 
     def test_the_theme_fonts_are_linked_from_the_page(self):
+        """
+        That the edition's declared typefaces reach the page -- not that they are
+        any particular family.
+
+        This used to assert "Syne", and broke the moment the brand changed, which
+        is backwards for a system whose whole purpose is a different design per
+        edition. The contract worth holding is that whatever THEME_WEBFONTS
+        declares for the current theme is what the page asks for; a brand change
+        should not require editing a test.
+        """
+        from editions.current import current_year, edition_for_year
+        from editions.webfonts import THEME_WEBFONTS, fonts_href
+
         html = self.client.get("/", follow=True).content.decode()
         self.assertIn("fonts.googleapis.com/css2", html)
-        self.assertIn("Syne", html)
+
+        edition = edition_for_year(current_year())
+        href = fonts_href(edition.theme if edition else None)
+        self.assertTrue(href, "the current theme declares no web font")
+        # Compared as they appear in a URL, where a space is "+": the page carries
+        # the href verbatim, so "Space+Grotesk" is the string to look for.
+        families = re.findall(r"family=([A-Za-z0-9+]+)", href)
+        self.assertTrue(families, "the declared stylesheet requests no family")
+        for family in families:
+            with self.subTest(family=family):
+                self.assertIn(family, html)
+        # Text must paint in the fallback rather than stay invisible while the
+        # web font downloads, which matters most on a slow connection.
+        self.assertIn("display=swap", html)
 
     def test_alpine_is_served_from_this_site(self):
         html = self.client.get("/", follow=True).content.decode()
